@@ -1,7 +1,10 @@
-// 1. Live CSS Color Theme Switcher with LocalStorage Persistence
 const root = document.documentElement;
 const themeButtons = document.querySelectorAll("[data-theme-btn]");
+const modeToggle = document.getElementById("modeToggle");
+const modeIcon = document.getElementById("modeIcon");
+const modeLabel = document.getElementById("modeLabel");
 
+// 1. Accent Color Theme Switcher (Emerald, Gold, Crimson, Cyan)
 function applyTheme(themeName) {
   root.setAttribute("data-theme", themeName);
   localStorage.setItem("austine-portfolio-theme", themeName);
@@ -11,17 +14,36 @@ function applyTheme(themeName) {
   });
 }
 
-// Load saved color theme on startup
-const savedTheme = localStorage.getItem("austine-portfolio-theme");
-if (savedTheme) {
-  applyTheme(savedTheme);
+// 2. Dark Mode & Light Mode Switcher
+function applyMode(modeName) {
+  root.setAttribute("data-mode", modeName);
+  localStorage.setItem("austine-portfolio-mode", modeName);
+
+  if (modeName === "light") {
+    modeIcon.textContent = "🌙";
+    modeLabel.textContent = "Dark";
+  } else {
+    modeIcon.textContent = "☀️";
+    modeLabel.textContent = "Light";
+  }
 }
+
+// Restore saved preferences on page load
+const savedTheme = localStorage.getItem("austine-portfolio-theme") || "emerald";
+const savedMode = localStorage.getItem("austine-portfolio-mode") || "dark";
+applyTheme(savedTheme);
+applyMode(savedMode);
 
 themeButtons.forEach((btn) => {
   btn.addEventListener("click", () => applyTheme(btn.dataset.themeBtn));
 });
 
-// 2. Mobile Navigation Toggle
+modeToggle.addEventListener("click", () => {
+  const currentMode = root.getAttribute("data-mode");
+  applyMode(currentMode === "dark" ? "light" : "dark");
+});
+
+// 3. Mobile Navigation Toggle
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -33,7 +55,7 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
   link.addEventListener("click", () => navLinks.classList.remove("open"));
 });
 
-// 3. Interactive Y2 Port & Protocol Security Lookup
+// 4. Interactive Y2 Port & Protocol Security Lookup
 const portDatabase = {
   21: { service: "FTP (File Transfer Protocol)", risk: "High Risk", note: "Transmits credentials in plaintext. Replace with SFTP (Port 22)." },
   22: { service: "SSH / SFTP", risk: "Secure (If Hardened)", note: "Encrypted remote shell. Disable root login and enforce key-based authentication." },
@@ -75,5 +97,5 @@ portInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") inspectPort();
 });
 
-// 4. Dynamic Footer Year
+// 5. Dynamic Footer Year
 document.getElementById("year").textContent = new Date().getFullYear();
