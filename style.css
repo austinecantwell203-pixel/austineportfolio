@@ -1,57 +1,74 @@
 /* =========================================================
-   DYNAMIC CSS COLOR THEMES (Switchable in real time)
+   BASE MODE VARIABLES: DARK MODE (Default) & LIGHT MODE
    ========================================================= */
 :root,
+[data-mode="dark"] {
+  --bg: #080b0e;
+  --topbar-bg: rgba(10, 14, 18, 0.86);
+  --surface: #10161d;
+  --surface-alt: #161f29;
+  --text: #f3f6fa;
+  --muted: #9aa7b8;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+}
+
+[data-mode="light"] {
+  --bg: #f3f6fa;
+  --topbar-bg: rgba(255, 255, 255, 0.88);
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --muted: #475569;
+  --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+/* =========================================================
+   4 ACCENT COLOR THEMES (Work across both Dark & Light)
+   ========================================================= */
 [data-theme="emerald"] {
-  --bg: #080d0b;
-  --bg-pattern: rgba(16, 185, 129, 0.07);
-  --surface: #0f1915;
-  --surface-alt: #14221c;
-  --border: rgba(16, 185, 129, 0.25);
-  --text: #ecfdf5;
-  --muted: #9ca3af;
   --accent: #10b981;
   --accent-contrast: #042f2e;
-  --glow: rgba(16, 185, 129, 0.22);
+  --border: rgba(16, 185, 129, 0.32);
+  --glow: rgba(16, 185, 129, 0.18);
+  --grid-line: rgba(16, 185, 129, 0.08);
 }
 
 [data-theme="gold"] {
-  --bg: #0d0b07;
-  --bg-pattern: rgba(245, 158, 11, 0.08);
-  --surface: #18140d;
-  --surface-alt: #221c12;
-  --border: rgba(245, 158, 11, 0.28);
-  --text: #fffbeb;
-  --muted: #a8a29e;
+  --accent: #d97706;
+  --accent-contrast: #ffffff;
+  --border: rgba(245, 158, 11, 0.35);
+  --glow: rgba(245, 158, 11, 0.18);
+  --grid-line: rgba(245, 158, 11, 0.08);
+}
+
+[data-mode="dark"][data-theme="gold"] {
   --accent: #f59e0b;
   --accent-contrast: #1c1917;
-  --glow: rgba(245, 158, 11, 0.22);
 }
 
 [data-theme="crimson"] {
-  --bg: #0e0709;
-  --bg-pattern: rgba(244, 63, 94, 0.08);
-  --surface: #190d11;
-  --surface-alt: #241218;
-  --border: rgba(244, 63, 94, 0.28);
-  --text: #fff1f2;
-  --muted: #a1a1aa;
-  --accent: #f43f5e;
+  --accent: #e11d48;
   --accent-contrast: #ffffff;
-  --glow: rgba(244, 63, 94, 0.24);
+  --border: rgba(244, 63, 94, 0.34);
+  --glow: rgba(244, 63, 94, 0.18);
+  --grid-line: rgba(244, 63, 94, 0.08);
+}
+
+[data-mode="dark"][data-theme="crimson"] {
+  --accent: #f43f5e;
 }
 
 [data-theme="cyan"] {
-  --bg: #060b10;
-  --bg-pattern: rgba(6, 182, 212, 0.08);
-  --surface: #0c1620;
-  --surface-alt: #11202e;
-  --border: rgba(6, 182, 212, 0.28);
-  --text: #ecfeff;
-  --muted: #94a3b8;
+  --accent: #0891b2;
+  --accent-contrast: #ffffff;
+  --border: rgba(6, 182, 212, 0.34);
+  --glow: rgba(6, 182, 212, 0.18);
+  --grid-line: rgba(6, 182, 212, 0.08);
+}
+
+[data-mode="dark"][data-theme="cyan"] {
   --accent: #06b6d4;
   --accent-contrast: #083344;
-  --glow: rgba(6, 182, 212, 0.24);
 }
 
 /* =========================================================
@@ -71,10 +88,10 @@ body {
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   background-color: var(--bg);
   background-image:
-    radial-gradient(circle at 15% 15%, var(--glow), transparent 35%),
-    radial-gradient(circle at 85% 80%, var(--glow), transparent 40%),
-    linear-gradient(var(--bg-pattern) 1px, transparent 1px),
-    linear-gradient(90deg, var(--bg-pattern) 1px, transparent 1px);
+    radial-gradient(circle at 12% 14%, var(--glow), transparent 36%),
+    radial-gradient(circle at 88% 82%, var(--glow), transparent 40%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
   color: var(--text);
   line-height: 1.65;
@@ -82,7 +99,7 @@ body {
 }
 
 /* =========================================================
-   TOP NAVIGATION & THEME SWITCHER
+   TOP NAVIGATION, MODE TOGGLE & THEME SWITCHER
    ========================================================= */
 .topbar {
   position: sticky;
@@ -92,10 +109,11 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.9rem 5%;
-  background: rgba(10, 12, 14, 0.85);
+  padding: 0.85rem 5%;
+  background: var(--topbar-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
+  transition: background-color 0.35s ease;
 }
 
 .brand {
@@ -126,7 +144,7 @@ body {
 
 .nav-links {
   display: flex;
-  gap: 1.25rem;
+  gap: 1.2rem;
 }
 
 .nav-links a {
@@ -141,25 +159,44 @@ body {
   color: var(--accent);
 }
 
+.controls-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.mode-btn:hover {
+  border-color: var(--accent);
+}
+
 .theme-controls {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.42rem;
   background: var(--surface);
-  padding: 0.35rem 0.65rem;
+  padding: 0.38rem 0.65rem;
   border-radius: 999px;
   border: 1px solid var(--border);
 }
 
-.theme-label {
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-right: 0.2rem;
-}
-
 .swatch {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   border: 2px solid transparent;
   background: var(--swatch);
@@ -169,8 +206,8 @@ body {
 
 .swatch:hover,
 .swatch.active {
-  transform: scale(1.2);
-  border-color: #ffffff;
+  transform: scale(1.22);
+  border-color: var(--text);
 }
 
 .menu-toggle {
@@ -201,7 +238,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 2rem;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow);
   transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
@@ -293,7 +330,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 1.35rem;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.35s ease;
 }
 
 .sub-card:hover {
@@ -333,7 +370,7 @@ body {
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--accent);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface);
   border: 1px solid var(--border);
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
@@ -395,7 +432,7 @@ body {
 }
 
 .btn-primary:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.08);
 }
 
 .btn-outline {
@@ -442,23 +479,24 @@ body {
 }
 
 /* =========================================================
-   CONTACT & FOOTER
+   CONTACT (4 ITEMS) & FOOTER
    ========================================================= */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
   margin-top: 1.25rem;
 }
 
 .contact-item {
   display: block;
-  padding: 1rem;
+  padding: 1rem 1.15rem;
   border-radius: 12px;
   background: var(--surface-alt);
   border: 1px solid var(--border);
   text-decoration: none;
   color: var(--text);
+  word-break: break-word;
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
@@ -471,6 +509,7 @@ body {
   display: block;
   color: var(--accent);
   font-size: 0.78rem;
+  font-weight: 600;
   margin-bottom: 0.2rem;
 }
 
@@ -484,7 +523,7 @@ body {
 /* =========================================================
    RESPONSIVE BREAKPOINTS
    ========================================================= */
-@media (max-width: 850px) {
+@media (max-width: 880px) {
   .two-col,
   .grid-2,
   .grid-3,
