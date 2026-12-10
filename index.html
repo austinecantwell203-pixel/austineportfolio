@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="emerald">
+<html lang="en" data-theme="emerald" data-mode="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Top Navigation & Live CSS Palette Switcher -->
+  <!-- Top Navigation, Light/Dark Mode Toggle & Live CSS Accent Switcher -->
   <header class="topbar">
     <div class="brand">
       <span class="monogram">AO</span>
@@ -26,15 +26,23 @@
       <a href="#contact">Contact</a>
     </nav>
 
-    <div class="theme-controls" aria-label="Change CSS Color Theme">
-      <span class="theme-label">Theme:</span>
-      <button class="swatch active" data-theme-btn="emerald" title="Cyber Emerald" style="--swatch:#10b981;"></button>
-      <button class="swatch" data-theme-btn="gold" title="Midnight Gold" style="--swatch:#f59e0b;"></button>
-      <button class="swatch" data-theme-btn="crimson" title="Crimson Circuit" style="--swatch:#f43f5e;"></button>
-      <button class="swatch" data-theme-btn="cyan" title="Arctic Cyan" style="--swatch:#06b6d4;"></button>
-    </div>
+    <div class="controls-group">
+      <!-- Dark / Light Mode Toggle -->
+      <button class="mode-btn" id="modeToggle" aria-label="Toggle Dark or Light Mode" title="Switch Dark / Light Mode">
+        <span id="modeIcon">☀️</span>
+        <span id="modeLabel">Light</span>
+      </button>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <!-- 4 Accent Color Swatches -->
+      <div class="theme-controls" aria-label="Change Accent Color">
+        <button class="swatch active" data-theme-btn="emerald" title="Cyber Emerald" style="--swatch:#10b981;"></button>
+        <button class="swatch" data-theme-btn="gold" title="Midnight Gold" style="--swatch:#f59e0b;"></button>
+        <button class="swatch" data-theme-btn="crimson" title="Crimson Circuit" style="--swatch:#f43f5e;"></button>
+        <button class="swatch" data-theme-btn="cyan" title="Arctic Cyan" style="--swatch:#06b6d4;"></button>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    </div>
   </header>
 
   <main class="container">
@@ -49,7 +57,8 @@
       </p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">Explore Y2 Projects</a>
-        <a href="https://www.linkedin.com/in/austine-otieno-782a59383" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn Profile ↗</a>
+        <a href="https://github.com/austinecantwell203-pixel" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Profile ↗</a>
+        <a href="https://www.linkedin.com/in/austine-otieno-782a59383" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn ↗</a>
       </div>
     </section>
 
@@ -138,7 +147,10 @@
               Launch Live Demo ↗
             </a>
             <a href="https://github.com/jooust-group-6/ICB3215-GROUP-6-CAFETERIA" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              GitHub Repo
+              Group Repo
+            </a>
+            <a href="https://github.com/austinecantwell203-pixel" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              My GitHub
             </a>
           </div>
         </article>
@@ -181,7 +193,7 @@
         <div class="sub-card">
           <h3>Web &amp; System Design</h3>
           <ul class="clean-list">
-            <li>HTML5, CSS3 (Custom Variables)</li>
+            <li>HTML5, CSS3 (Dark/Light &amp; Custom Themes)</li>
             <li>Vanilla JavaScript (DOM &amp; Events)</li>
             <li>UML, DFD &amp; ERD System Modeling</li>
             <li>Git &amp; GitHub Pages Deployment</li>
@@ -224,17 +236,21 @@
       </div>
       <p>Available for academic collaboration, security study groups, and industrial attachment opportunities.</p>
       <div class="contact-grid">
-        <a href="mailto:e6807200@gmail.com" class="contact-item">
+        <a href="mailto:austinecantwell203@gmail.com" class="contact-item">
           <small>Email</small>
-          <strong>e6807200@gmail.com</strong>
+          <strong>austinecantwell203@gmail.com</strong>
         </a>
-        <a href="https://wa.me/254703268941" target="_blank" rel="noopener noreferrer" class="contact-item">
+        <a href="https://wa.me/254746946008" target="_blank" rel="noopener noreferrer" class="contact-item">
           <small>Phone / WhatsApp</small>
-          <strong>0703 268 941</strong>
+          <strong>+254 746 946 008</strong>
         </a>
         <a href="https://www.linkedin.com/in/austine-otieno-782a59383" target="_blank" rel="noopener noreferrer" class="contact-item">
           <small>LinkedIn</small>
           <strong>austine-otieno-782a59383 ↗</strong>
+        </a>
+        <a href="https://github.com/austinecantwell203-pixel" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <small>GitHub</small>
+          <strong>austinecantwell203-pixel ↗</strong>
         </a>
       </div>
     </section>
